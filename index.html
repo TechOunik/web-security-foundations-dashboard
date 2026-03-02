@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Web Security Foundations | Analyst Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0a0c10; font-family: 'Space Grotesk', sans-serif; color: #e6edf3; }
+        .glass-card { background: rgba(16, 20, 24, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Category Accents */
+        .cat-2xx { border-left: 4px solid #7AFF4C; }
+        .cat-3xx { border-left: 4px solid #1f6feb; }
+        .cat-4xx { border-left: 4px solid #d29922; }
+        .cat-5xx { border-left: 4px solid #f85149; }
+        .cat-methods { border-left: 4px solid #8b5cf6; }
+        .cat-flags { border-left: 4px solid #06b6d4; }
+
+        .interactive-item { cursor: pointer; transition: all 0.2s ease; padding: 6px; border-radius: 8px; }
+        .interactive-item:hover { background: rgba(122, 255, 76, 0.1); transform: translateX(5px); border-right: 2px solid #7AFF4C; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #7AFF4C; border-radius: 10px; }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center items-start min-h-screen">
+
+    <div class="max-w-7xl w-full glass-card rounded-2xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#7AFF4C 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <header class="relative z-10 border-b border-gray-800 pb-6 mb-8">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-2">🛡️ WEB SECURITY FOUNDATIONS</h1>
+                    <p class="text-xl text-[#7AFF4C] font-medium mono">Analyst Operations Center(v1.0)</p>
+                </div>
+                <div class="text-right text-sm text-gray-400">
+                    <p>Presenter: <span class="text-white font-semibold">Obioma Felicity Uzoh(Techounik)</span></p>
+                    <p>Role: <span class="text-[#7AFF4C] font-semibold">Security Operations Center(SOC) Analyst</span></p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
+            
+            <div class="lg:col-span-3 space-y-6 overflow-y-auto max-h-[600px] custom-scroll pr-2">
+                <h2 class="text-white font-bold text-lg mb-4 border-b border-gray-800 pb-2 italic">Status Codes</h2>
+                
+                <div class="cat-2xx pl-3 space-y-2">
+                    <div class="interactive-item text-xs" onclick="analyze('200 OK')"><span class="mono bg-green-900/30 text-[#7AFF4C] px-2 py-1 rounded">200</span> OK</div>
+                    <div class="interactive-item text-xs" onclick="analyze('201 Created')"><span class="mono bg-green-900/30 text-[#7AFF4C] px-2 py-1 rounded">201</span> Created</div>
+                    <div class="interactive-item text-xs" onclick="analyze('204 No Content')"><span class="mono bg-green-900/30 text-[#7AFF4C] px-2 py-1 rounded">204</span> No Content</div>
+                </div>
+
+                <div class="cat-3xx pl-3 space-y-2">
+                    <div class="interactive-item text-xs" onclick="analyze('301 Moved Permanently')"><span class="mono bg-blue-900/30 text-blue-400 px-2 py-1 rounded">301</span> Moved Permanent</div>
+                    <div class="interactive-item text-xs" onclick="analyze('302 Found')"><span class="mono bg-blue-900/30 text-blue-400 px-2 py-1 rounded">302</span> Temp Redirect</div>
+                    <div class="interactive-item text-xs" onclick="analyze('304 Not Modified')"><span class="mono bg-blue-900/30 text-blue-400 px-2 py-1 rounded">304</span> Not Modified</div>
+                </div>
+
+                <div class="cat-4xx pl-3 space-y-2">
+                    <div class="interactive-item text-xs" onclick="analyze('400 Bad Request')"><span class="mono bg-yellow-900/30 text-yellow-400 px-2 py-1 rounded">400</span> Bad Request</div>
+                    <div class="interactive-item text-xs" onclick="analyze('401 Unauthorized')"><span class="mono bg-yellow-900/30 text-yellow-400 px-2 py-1 rounded">401</span> Unauthorized</div>
+                    <div class="interactive-item text-xs" onclick="analyze('403 Forbidden')"><span class="mono bg-yellow-900/30 text-yellow-400 px-2 py-1 rounded">403</span> Forbidden</div>
+                    <div class="interactive-item text-xs" onclick="analyze('404 Not Found')"><span class="mono bg-yellow-900/30 text-yellow-400 px-2 py-1 rounded">404</span> Not Found</div>
+                    <div class="interactive-item text-xs" onclick="analyze('405 Method Not Allowed')"><span class="mono bg-yellow-900/30 text-yellow-400 px-2 py-1 rounded">405</span> Method Not Allowed</div>
+                </div>
+
+                <div class="cat-5xx pl-3 space-y-2">
+                    <div class="interactive-item text-xs" onclick="analyze('500 Internal Server Error')"><span class="mono bg-red-900/30 text-red-400 px-2 py-1 rounded">500</span> Server Error</div>
+                    <div class="interactive-item text-xs" onclick="analyze('502 Bad Gateway')"><span class="mono bg-red-900/30 text-red-400 px-2 py-1 rounded">502</span> Bad Gateway</div>
+                    <div class="interactive-item text-xs" onclick="analyze('503 Service Unavailable')"><span class="mono bg-red-900/30 text-red-400 px-2 py-1 rounded">503</span> Unavailable</div>
+                    <div class="interactive-item text-xs" onclick="analyze('504 Gateway Timeout')"><span class="mono bg-red-900/30 text-red-400 px-2 py-1 rounded">504</span> Timeout</div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-8">
+                <h2 class="text-white font-bold text-lg mb-4 border-b border-gray-800 pb-2 italic">Methods & Security Shields</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <section class="cat-methods pl-4 space-y-4">
+                        <h3 class="text-purple-400 font-bold text-sm uppercase tracking-tighter">HTTP Verbs</h3>
+                        <div class="interactive-item bg-purple-900/10 border border-purple-500/20 p-3" onclick="analyze('GET')">
+                            <span class="mono text-white font-bold">GET</span>
+                            <p class="text-xs text-gray-400 mt-1">Retrieves data from the server.</p>
+                        </div>
+                        <div class="interactive-item bg-purple-900/10 border border-purple-500/20 p-3" onclick="analyze('POST')">
+                            <span class="mono text-white font-bold">POST</span>
+                            <p class="text-xs text-gray-400 mt-1">Sends sensitive data in the body.</p>
+                        </div>
+                        <div class="interactive-item bg-purple-900/10 border border-purple-500/20 p-3" onclick="analyze('PUT')">
+                            <span class="mono text-white font-bold">PUT</span>
+                            <p class="text-xs text-gray-400 mt-1">Updates or overwrites resources.</p>
+                        </div>
+                        <div class="interactive-item bg-purple-900/10 border border-purple-500/20 p-3" onclick="analyze('DELETE')">
+                            <span class="mono text-white font-bold">DELETE</span>
+                            <p class="text-xs text-gray-400 mt-1">Removes a resource forever.</p>
+                        </div>
+                    </section>
+
+                    <section class="cat-flags pl-4 space-y-4">
+                        <h3 class="text-cyan-400 font-bold text-sm uppercase tracking-tighter">Security Flags</h3>
+                        <div class="interactive-item bg-cyan-900/10 border border-cyan-500/20 p-3" onclick="analyze('HttpOnly')">
+                            <span class="mono text-white font-bold text-xs">HttpOnly Flag</span>
+                            <p class="text-[10px] text-gray-400 mt-1">Blocks JavaScript (XSS) access.</p>
+                        </div>
+                        <div class="interactive-item bg-cyan-900/10 border border-cyan-500/20 p-3" onclick="analyze('Secure')">
+                            <span class="mono text-white font-bold text-xs">Secure Flag</span>
+                            <p class="text-[10px] text-gray-400 mt-1">Enforces HTTPS transport only.</p>
+                        </div>
+                        <div class="interactive-item bg-cyan-900/10 border border-cyan-500/20 p-3" onclick="analyze('SameSite')">
+                            <span class="mono text-white font-bold text-xs">SameSite Flag</span>
+                            <p class="text-[10px] text-gray-400 mt-1">Defends against CSRF attacks.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-gray-800 bg-black/40 interactive-item" onclick="analyze('Session Management')">
+                    <h3 class="text-rose-400 font-bold text-md mb-2 flex items-center gap-2">🎟️ Session Lifecycle</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed italic">"Since HTTP is stateless, the Session ID is the only thing keeping you logged in. If it’s stolen, the account is compromised without a password."</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3">
+                <div class="glass-card rounded-2xl p-6 border-[#7AFF4C]/30 border h-full flex flex-col min-h-[500px]">
+                    <h3 class="text-white font-bold mb-4 flex items-center gap-2">ANALYST INTEL</h3>
+                    <div id="display-box" class="flex-grow text-sm text-gray-300 overflow-y-auto p-4 bg-black/60 rounded-xl border border-gray-800 leading-relaxed">
+                        <p class="italic text-gray-500">System standby. Select a component to view security analysis.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-800 text-center">
+                        <p class="text-[10px] text-[#7AFF4C] font-mono tracking-widest uppercase">Obioma Security Core</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const intelDB = {
+            '200 OK': { context: "Success.", recon: "Validates endpoint existence.", risk: "Low risk (info leak if unencrypted)." },
+            '201 Created': { context: "New resource built.", recon: "Confirms write-access success.", risk: "Account creation spam." },
+            '204 No Content': { context: "Success, empty body.", recon: "Useful for API discovery.", risk: "None." },
+            '301 Moved Permanently': { context: "Permanent redirect.", recon: "Maps site structure transitions.", risk: "Open redirect bypasses." },
+            '302 Found': { context: "Temporary redirect.", recon: "A detour in the site logic.", risk: "Open Redirect vulnerabilities." },
+            '304 Not Modified': { context: "Using cached copy.", recon: "Helps map asset update cycles.", risk: "None." },
+            '400 Bad Request': { context: "Syntax error.", recon: "Identifies strict input filters.", risk: "WAF bypass testing." },
+            '401 Unauthorized': { context: "Identity unknown.", recon: "Identifies login/protected areas.", risk: "Credential stuffing target." },
+            '403 Forbidden': { context: "Permission denied.", recon: "Confirms restricted area exists.", risk: "Privilege escalation attempts." },
+            '404 Not Found': { context: "Page missing.", recon: "Used for Gobuster directory scans.", risk: "Information leakage via error pages." },
+            '405 Method Not Allowed': { context: "Wrong verb used.", recon: "Reveals enabled/disabled methods.", risk: "Insecure Method vulnerabilities." },
+            '500 Internal Server Error': { context: "Server crashed.", recon: "Attackers look for leaked stack traces.", risk: "CRITICAL: Database/Path exposure." },
+            '502 Bad Gateway': { context: "Gateway failure.", recon: "Identifies backend infrastructure.", risk: "Infrastructure mapping." },
+            '503 Service Unavailable': { context: "Server overloaded.", recon: "Success of DoS attack.", risk: "Service disruption." },
+            '504 Gateway Timeout': { context: "Response too slow.", recon: "Identifies slow-running queries.", risk: "DoS vulnerability." },
+            'GET': { context: "Retrieves data.", recon: "Sensitive info visible in logs/URL.", risk: "Parameter tampering." },
+            'POST': { context: "Sends data in body.", recon: "Standard target for SQLi and XSS.", risk: "Session hijacking via body data." },
+            'PUT': { context: "Overwrites data.", recon: "Test for insecure file uploads.", risk: "Unauthorized data modification." },
+            'DELETE': { context: "Removes resources.", recon: "Checks if guest can delete items.", risk: "Unauthorized data destruction." },
+            'HttpOnly': { context: "Blocks JS access.", recon: "Protects against XSS cookie theft.", risk: "Crucial shield for sessions." },
+            'Secure': { context: "Forces HTTPS.", recon: "Protects against Wi-Fi sniffing.", risk: "Interceptable if missing." },
+            'SameSite': { context: "Cross-site control.", recon: "Defends against CSRF exploits.", risk: "Account takeover via CSRF." },
+            'Session Management': { context: "Handles logged-in state.", recon: "Stealing Session ID bypasses password.", risk: "Session Hijacking/Fixation." }
+        };
+
+        function analyze(key) {
+            const data = intelDB[key];
+            const box = document.getElementById('display-box');
+            box.innerHTML = `
+                <div class="space-y-4 animate-fade-in">
+                    <p class="text-[#7AFF4C] font-mono font-bold tracking-widest text-xs uppercase border-b border-gray-800 pb-2">Analysis: ${key}</p>
+                    <p><span class="text-white font-bold">Context:</span><br>${data.context}</p>
+                    <p><span class="text-white font-bold">Hacker Recon:</span><br>${data.recon}</p>
+                    <p class="text-red-400 bg-red-900/10 p-2 border-l-2 border-red-500 rounded"><span class="font-bold">Security Risk:</span><br>${data.risk}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
