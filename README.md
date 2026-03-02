@@ -27,7 +27,7 @@ This tool focuses on the core foundations of web communication:
 - **Lucide Icons:** For clear visual indicators of security states.
 
 ## How to Use
-1. Clone the repository: `git clone https://github.com/TechOunik/repository-name.git`
+1. Clone the repository: `git clone https://github.com/TechOunik/web-security-foundations-dashboard.git`
 2. Open `index.html` in any modern browser.
 3. Click on any Status Code or Method to view the **Analyst Intel** panel for technical context, hacker reconnaissance notes, and security risks.
 
