@@ -10,7 +10,7 @@ As a SOC Analyst, understanding the underlying protocols of the web is critical 
 
 ## Live Demo
 
-> **View the Live Tool:** [INSERT YOUR GITHUB PAGES URL HERE]
+> **View the Live Tool:** [Web-Security-Foundation](https://techounik.github.io/web-security-foundations-dashboard/)
 
 ## The Four Pillars of the Lab
 This tool focuses on the core foundations of web communication:
